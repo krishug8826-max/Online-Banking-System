@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank Demo - Credit Portal</title>
+    <style>
+        :root {
+            --NovaBank Demo-blue: #28328c;
+            --NovaBank Demo-light: #00a1e1;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Aapki image consistency ke liye */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('index.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Laptop par center */
+            padding: 20px;
+        }
+
+        /* Glass Card - Enhanced for Responsiveness */
+        .credit-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            color: white;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: clamp(26px, 7vw, 32px); /* Flexible font size */
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #ccc;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #222;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px var(--NovaBank Demo-light);
+            background: white;
+        }
+
+        .btn-credit {
+            width: 100%;
+            padding: 15px;
+            background: var(--NovaBank Demo-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .btn-credit:hover {
+            background: var(--NovaBank Demo-light);
+            letter-spacing: 1px;
+            transform: translateY(-2px);
+        }
+
+        .error-msg {
+            color: #ff5e5e;
+            font-size: 11px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 480px) {
+            body {
+                align-items: flex-start; /* Keyboard issues fixed */
+                padding-top: 40px;
+            }
+            .credit-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="credit-card">
+        <h1>NovaBank Demo Credit</h1>
+        <div class="subtitle">Secure Money Deposit</div>
+        
+        <form action="creadit" method="POST" id="transferForm">
+            <div class="form-group">
+                <label>Target Account No.</label>
+                <input type="tel" name="acc_no" id="accno" placeholder="Enter Account Number" maxlength="12" required>
+                <div id="accErr" class="error-msg">❌ Invalid Account Number!</div>
+            </div>
+
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" name="amount" id="amount" placeholder="Enter Amount" required>
+                <div id="amtErr" class="error-msg">❌ Please enter a valid amount!</div>
+            </div>
+
+            <button type="submit" class="btn-credit">Credit Now</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('transferForm').onsubmit = function(e) {
+            let valid = true;
+            const acc = document.getElementById('accno').value;
+            const amt = document.getElementById('amount').value;
+
+            if (acc.length < 5 || isNaN(acc)) {
+                document.getElementById('accErr').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('accErr').style.display = 'none';
+            }
+
+            if (amt <= 0) {
+                document.getElementById('amtErr').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('amtErr').style.display = 'none';
+            }
+
+            if (!valid) e.preventDefault();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:web="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd http://xmlns.jcp.org/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="5.0">
+  <display-name>sbi1</display-name>
+<session-config>
+    <session-timeout>20</session-timeout>
+    <cookie-config>
+      <http-only>true</http-only>
+    </cookie-config>
+    <tracking-mode>COOKIE</tracking-mode>
+  </session-config>
+<welcome-file-list>
+<welcome-file>index.html</welcome-file>
+</welcome-file-list>
+<servlet>
+<servlet-name>singup</servlet-name>
+<servlet-class>singup</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>singup</servlet-name>
+<url-pattern>/singup</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>Login</servlet-name>
+<servlet-class>Login</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>Login</servlet-name>
+<url-pattern>/Login</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>NewAccount</servlet-name>
+<servlet-class>NewAccount</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>NewAccount</servlet-name>
+<url-pattern>/user/NewAccount</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>changepassword</servlet-name>
+<servlet-class>changepassword</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>changepassword</servlet-name>
+<url-pattern>/user/changepassword</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>debit</servlet-name>
+<servlet-class>debit</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>debit</servlet-name>
+<url-pattern>/user/debit</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>creadit</servlet-name>
+<servlet-class>creadit</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>creadit</servlet-name>
+<url-pattern>/user/creadit</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>chaeckbalance</servlet-name>
+<servlet-class>chaeckbalance</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>chaeckbalance</servlet-name>
+<url-pattern>/user/chaeckbalance</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>transfer</servlet-name>
+<servlet-class>transfer</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>transfer</servlet-name>
+<url-pattern>/user/transfer</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>logout</servlet-name>
+<servlet-class>logout</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>logout</servlet-name>
+<url-pattern>/user/logout</url-pattern>
+</servlet-mapping>
+<servlet>
+<servlet-name>AccountDetails</servlet-name>
+<servlet-class>AccountDetails</servlet-class>
+</servlet>
+<servlet-mapping>
+<servlet-name>AccountDetails</servlet-name>
+<url-pattern>/admin/AccountDetails</url-pattern>
+</servlet-mapping>
+</web-app>

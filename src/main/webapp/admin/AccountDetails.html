@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - View Accounts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* height ki jagah min-height taaki mobile par content na kate */
+            min-height: 100vh; 
+            margin: 0;
+            padding: 20px; /* Mobile par gaps ke liye */
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            /* Laptop par fixed width, Mobile par full width */
+            width: 100%;
+            max-width: 400px; 
+        }
+        h2 { color: #333; }
+        .btn {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            /* Button ko mobile par click-friendly banane ke liye */
+            display: inline-block;
+            margin-top: 15px;
+            width: 100%; 
+        }
+        .btn:hover { background-color: #27ae60; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Account Management System</h2>
+    <p>Click below to fetch all account details from database.</p>
+    
+    <form action="AccountDetails" method="POST">
+        <button type="submit" class="btn">View All Account Details</button>
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px; /* Mobile ke liye gap */
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            max-width: 900px;
+            padding: 25px; /* Thoda kam kiya mobile ke liye */
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #2d3436;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+
+        .user-info {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #636e72;
+            margin-bottom: 20px;
+        }
+
+        /* Table Design - Auto Scroll Fix */
+        .table-container {
+            width: 100%;
+            overflow-x: auto; /* Phone par scroll ho sakega */
+            border-radius: 12px;
+            border: 1px solid #eee;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 500px; /* Choti screen par table ko katne se rokega */
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f2f6;
+            color: #2d3436;
+            font-size: 0.95rem;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: #2d3436;
+            color: white !important;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-back:hover {
+            background: #0984e3;
+            transform: translateY(-5px);
+        }
+
+        /* Phone adjustments */
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            h2 { font-size: 1.2rem; }
+            .user-info { text-align: center; }
+            .btn-back { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Transaction History</h2>
+    
+    <div class="user-info">
+        Logged in as: <span id="username">Guest User</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="transactionBody">
+                </tbody>
+        </table>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="../TransactionHistory" class="btn-back" id="backBtn">TRANSACTION HISTORY</a>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const hour = new Date().getHours();
+        const usernameSpan = document.getElementById('username');
+        let greeting = hour < 12 ? 'Good Morning' : (hour < 18 ? 'Good Afternoon' : 'Good Evening');
+        usernameSpan.innerText = `${greeting} `;
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank Demo - Transfer Money</title>
+    <style>
+        :root {
+            --NovaBank Demo-blue: #28328c;
+            --NovaBank Demo-light: #00a1e1;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../index.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Laptop par center rahega */
+            padding: 20px;
+        }
+
+        .transfer-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            color: white;
+            animation: slideUp 0.7s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: clamp(24px, 7vw, 30px);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #ddd;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px var(--NovaBank Demo-light);
+            background: white;
+        }
+
+        .btn-transfer {
+            width: 100%;
+            padding: 14px;
+            background: var(--NovaBank Demo-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            margin-top: 15px;
+        }
+
+        .btn-transfer:hover {
+            background: var(--NovaBank Demo-light);
+            letter-spacing: 1px;
+        }
+
+        /* Dashboard Link Styling */
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #ddd;
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 11px;
+            margin-top: 5px;
+            display: none;
+            font-weight: bold;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 480px) {
+            body {
+                align-items: flex-start; /* Keyboard issues fixed */
+                padding-top: 30px;
+            }
+            .transfer-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="transfer-card">
+        <h1>NovaBank Demo Transfer</h1>
+        <div class="subtitle">Secure Fund Movement</div>
+        
+        <form action="transfer" method="POST" id="transferForm">
+            <div class="form-group">
+                <label>From Account (Your Acc):</label>
+                <input type="tel" name="my_acc_no" placeholder="Your A/C No." required>
+            </div>
+
+            <div class="form-group">
+                <label>To Account (Receiver):</label>
+                <input type="tel" name="target_acc_no" placeholder="Receiver A/C No." required>
+            </div>
+
+            <div class="form-group">
+                <label>Amount (₹):</label>
+                <input type="number" name="amount" id="amount" placeholder="Enter amount" min="1" required>
+                <div id="amtErr" class="error-msg">❌ Amount must be greater than zero!</div>
+            </div>
+
+            <button type="submit" class="btn-transfer">Transfer Now</button>
+            <a href="NewAccount.html" class="back-link">← Back to Dashboard</a>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('transferForm').onsubmit = function(e) {
+            const amount = document.getElementById('amount').value;
+            const err = document.getElementById('amtErr');
+
+            if (amount <= 0) {
+                e.preventDefault();
+                err.style.display = 'block';
+                return false;
+            }
+            err.style.display = 'none';
+        };
+    </script>
+</body>
+</html>

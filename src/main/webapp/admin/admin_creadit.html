@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - View Accounts</title>
+    <style>
+        * {
+            box-sizing: border-box; /* Isse padding se box ka size nahi badhega */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Height ko min-height kiya taaki phone par content na kate */
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; /* Mobile screen ke edges se gap ke liye */
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            /* Laptop par 400px rahega, phone par full width ho jayega */
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { color: #333; margin-bottom: 10px; }
+        p { margin-bottom: 20px; color: #666; }
+        
+        .btn {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            /* Button ko responsive banane ke liye width 100% */
+            width: 100%;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn:hover { background-color: #27ae60; }
+
+        /* Media Query: Choti screen (Mobile) ke liye thoda adjust */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            h2 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Creadit Management System</h2>
+    <p>Click below to fetch all account details from database.</p>
+    
+    <form action="../admin_creadit" method="POST">
+        <button type="submit" class="btn">View All Account Details</button>
+    </form>
+</div>
+
+</body>
+</html>

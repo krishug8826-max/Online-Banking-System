@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaBank Demo - Check Balance</title>
+    <style>
+        :root {
+            --NovaBank Demo-blue: #28328c;
+            --NovaBank Demo-light: #00a1e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('balance.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Laptop par center */
+            padding: 20px;
+        }
+
+        .balance-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            color: white;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: clamp(20px, 6vw, 26px);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #ccc;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #efefef;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            box-shadow: 0 0 15px var(--NovaBank Demo-light);
+            background: white;
+        }
+
+        .btn-check {
+            width: 100%;
+            padding: 15px;
+            background: var(--NovaBank Demo-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+        }
+
+        .btn-check:hover {
+            background: var(--NovaBank Demo-light);
+            letter-spacing: 1px;
+        }
+
+        .dash-link {
+            display: block;
+            margin-top: 20px;
+            color: #ccc;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .dash-link:hover { color: white; text-decoration: underline; }
+
+        /* Mobile Fixes */
+        @media (max-width: 480px) {
+            body {
+                align-items: flex-start;
+                padding-top: 50px;
+            }
+            .balance-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balance-card">
+        <h1>NovaBank Demo</h1>
+        <div class="subtitle">Check Account Balance</div>
+        
+        <form action="chaeckbalance" method="POST">
+            <div class="form-group">
+                <label>Enter Account No.</label>
+                <input type="tel" name="acc_no" placeholder="Enter Your A/C Number" maxlength="12" required>
+            </div>
+
+            <button type="submit" class="btn-check">Check Balance</button>
+            <a href="NewAccount.html" class="dash-link">← Back to Dashboard</a>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - View Accounts</title>
+    <style>
+        * {
+            box-sizing: border-box; /* Padding se box bada nahi hoga */
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Height ko min-height kiya taaki mobile par content na kate */
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            /* Laptop par chota aur Mobile par full width rahega */
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 { color: #333; margin-bottom: 10px; }
+        p { margin-bottom: 20px; color: #666; }
+        
+        .btn {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            /* Mobile par asani se click ho isliye full width button */
+            width: 100%;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn:hover { background-color: #27ae60; }
+
+        /* Media Query: Sirf phone ke liye chote adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Creadit Management System</h2>
+    <p>Click below to fetch all account details from database.</p>
+    
+    <form action="../admin_transation" method="POST">
+        <button type="submit" class="btn">View All Account Details</button>
+    </form>
+</div>
+
+</body>
+</html>
