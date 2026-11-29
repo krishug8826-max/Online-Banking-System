@@ -1,4 +1,4 @@
-# NovaBank Demo — Online Banking Simulation
+﻿# NovaBank Demo ΓÇö Online Banking Simulation
 
 A Java web application built as an educational and portfolio project. It demonstrates a typical online-banking workflow using Java Servlets, JSP, Tomcat, PostgreSQL and BCrypt password hashing.
 
@@ -80,7 +80,7 @@ Copy `target/online-banking.war` into Tomcat's `webapps` directory and start Tom
 ## Deploy on Render (Docker)
 
 1. Push this repository to GitHub.
-2. In Render, create a **New → Web Service** and connect the repository.
+2. In Render, create a **New ΓåÆ Web Service** and connect the repository.
 3. Select **Docker** as the runtime so Render uses the included `Dockerfile`.
 4. Add the five environment variables listed above in Render's Environment settings. Keep secrets out of source control.
 5. Ensure the PostgreSQL service accepts connections from the hosting service and that the database URL requires SSL.
@@ -113,3 +113,64 @@ Before any real-world deployment, a qualified security review is required. In pa
 ## Disclaimer
 
 This project is an independent educational portfolio project. Product names and financial workflows are used only to describe a simulated learning application. No real bank accounts, deposits, withdrawals or transfers are provided.
+
+## Live Demo
+
+**Deployed application:** https://online-banking-system-86xj.onrender.com/
+
+## Screenshots
+
+The screenshots below document the demo's page layouts and user/admin workflow screens. They are visual evidence of the interface, not proof of a real-money transaction or a production banking environment.
+
+### Main application and customer workflows
+
+![NovaBank home page](docs/screenshots/01-homepage.png)
+
+<p>
+  <img src="docs/screenshots/02-login.png" alt="Login page" width="48%"/>
+  <img src="docs/screenshots/03-signup.png" alt="Registration page" width="48%"/>
+</p>
+<p>
+  <img src="docs/screenshots/05-user-index.png" alt="Customer dashboard" width="48%"/>
+  <img src="docs/screenshots/06-user-chaeckbalance.png" alt="Balance enquiry" width="48%"/>
+</p>
+<p>
+  <img src="docs/screenshots/10-user-NewAccount.png" alt="New account" width="48%"/>
+  <img src="docs/screenshots/12-user-transfer.png" alt="Transfer workflow" width="48%"/>
+</p>
+
+### Transaction history and administration
+
+<p>
+  <img src="docs/screenshots/11-user-TransactionHistory.png" alt="Transaction history" width="48%"/>
+  <img src="docs/screenshots/13-admin-admin.png" alt="Admin dashboard" width="48%"/>
+</p>
+<p>
+  <img src="docs/screenshots/14-admin-AccountDetails.png" alt="Admin account details" width="48%"/>
+  <img src="docs/screenshots/17-admin-admin_transation.png" alt="Admin transaction view" width="48%"/>
+</p>
+
+<details>
+  <summary><b>Open the complete 24-screen screenshot gallery</b></summary>
+
+  ![Contact page](docs/screenshots/04-contact.png)
+  ![Change password](docs/screenshots/07-user-changepassword.png)
+  ![Credit form](docs/screenshots/08-user-creadit.png)
+  ![Debit form](docs/screenshots/09-user-debit.png)
+  ![Admin credit](docs/screenshots/15-admin-admin_creadit.png)
+  ![Admin debit](docs/screenshots/16-admin-admin_debit.png)
+  ![Account created](docs/screenshots/18-user-account-created.png)
+  ![Credit rejected](docs/screenshots/19-user-creaditrejact.png)
+  ![Balance rejected](docs/screenshots/20-user-rejeactbalance.png)
+  ![Debit successful](docs/screenshots/21-user-succesfuldebit.png)
+  ![Balance successful](docs/screenshots/22-user-successfulbalance.png)
+  ![Credit successful](docs/screenshots/23-user-successfulcreadit.png)
+  ![Transfer successful](docs/screenshots/24-user-transfersuccessful.png)
+</details>
+
+## Author
+
+**Krishna Gupta** — Java Full Stack Developer
+
+- GitHub: https://github.com/krishug8826-max
+- Portfolio: https://krishna-portfolio-ten-ecru.vercel.app/
